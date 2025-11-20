@@ -1,0 +1,197 @@
+import 'package:flutter/material.dart';
+import 'package:aplicacion/app_routes.dart';
+import 'package:aplicacion/widgets/portfolio_footer.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  // Widget para construir una sección del portafolio idk 
+  Widget _buildSection({required String title, required Widget content}) {
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 16.0),
+      elevation: 5,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: Padding(
+        padding: const EdgeInsets.all(20.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1E293B),
+              ),
+            ),
+            const Divider(height: 20, thickness: 2, color: Color(0xFF94A3B8)), // azul grisaseo o por ahi, guardar para luego
+            content,
+          ],
+        ),
+      ),
+    );
+  }
+
+
+  Widget _aboutMeContent() {
+//colocar mis datos aqui luego de terminar el resto RECUERDA MIGUELLLLL
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '¡Hola! Soy Miguel Luna, estudiante de Ingeniería de Sistemas en el 6to trimestre en la Universidad de Margarita (UNIMAR).',
+          style: TextStyle(fontSize: 16, height: 1.5),
+        ),
+        SizedBox(height: 10),
+        Text(
+          'Actualmente, estoy explorando el mundo del desarrollo de software y estoy aprendiendo sobre la creación de aplicaciones. '
+          'Tengo conocimientos básicos en Flutter y C#, y pascal... por si sirve de algo.',
+          style: TextStyle(fontSize: 16, height: 1.5, fontStyle: FontStyle.italic),
+        ),
+        SizedBox(height: 10),
+        Row(
+          children: [
+            Icon(Icons.school, size: 20, color: Color(0xFF10B981)),
+            SizedBox(width: 8),
+            Text('Nivel: Estudiante (6to Trimestre)', style: TextStyle(fontSize: 16)),
+          ],
+        ),
+      ],
+    );
+  }
+
+//HOBBIES 
+  Widget _hobbiesContent() {
+ 
+    return const Wrap(
+      spacing: 10.0,
+      runSpacing: 10.0,
+      children: [
+        Chip(
+            label: Text('Videojuegos 🎮'),
+            backgroundColor: Color(0xFFE0F2F1),
+            avatar: Icon(Icons.videogame_asset_rounded, size: 18, color: Color(0xFF10B981))),
+        Chip(
+            label: Text('Dibujar 🎨'),
+            backgroundColor: Color(0xFFE3F2FD),
+            avatar: Icon(Icons.format_paint_rounded, size: 18, color: Color(0xFF3B82F6))),
+        Chip(
+            label: Text('Tiempo con Amigos 🧑‍🤝‍🧑'),
+            backgroundColor: Color(0xFFFFF3E0),
+            avatar: Icon(Icons.people_alt_rounded, size: 18, color: Color(0xFFF59E0B))),
+        Chip(
+            label: Text('Aprendizaje 💡'),
+            backgroundColor: Color(0xFFFBEFF5),
+            avatar: Icon(Icons.laptop_chromebook, size: 18, color: Color(0xFFEC4899))),
+      ],
+    );
+  }
+
+  // seccion de comentarios (NO FUNCIONA) XDD
+  Widget _commentsContent() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Esta sección está destinada a recibir comentarios de visitantes, pero por ahora es una vista estática.',
+          style: TextStyle(fontSize: 16, height: 1.5, color: Color(0xFF64748B)), // blue-gray-500
+        ),
+        const SizedBox(height: 15),
+        TextFormField(
+          decoration: InputDecoration(
+            labelText: 'Tu Comentario',
+            hintText: 'Escribe tu mensaje aquí...',
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
+            filled: true,
+            fillColor: Colors.white,
+          ),
+          maxLines: 3,
+          readOnly: true, 
+        ),
+        const SizedBox(height: 10),
+        ElevatedButton(
+          onPressed: () {
+            
+            ScaffoldMessenger.of(null!).showSnackBar(
+              const SnackBar(content: Text('Comentario enviado (simulado)!')),
+            );
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFF3B82F6), 
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          ),
+          child: const Text('Enviar'), //enviar a donde si no sirve?? jsjsjs
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Mi Portafolio - Miguel Luna'),
+        actions: [
+
+          IconButton(
+            icon: const Icon(Icons.code_rounded),
+            tooltip: 'Firma del Desarrollador',
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.signature);
+            },
+          ),
+        ],
+      ),
+
+      body: SingleChildScrollView(
+        child: Column(
+          children: <Widget>[
+            _buildSection(
+              title: '1. Sobre Mí / ¿Quién Soy?',
+              content: _aboutMeContent(),
+            ),
+
+
+             _buildSection(
+              title: '2. Mis Conocimientos',
+              content: const Wrap(
+                  spacing: 10.0,
+                  runSpacing: 10.0,
+                  children: [
+                    Chip(
+                        label: Text('Flutter (Básico)'),
+                        backgroundColor: Color(0xFFD1E7DD),
+                        avatar: Icon(Icons.mobile_friendly, size: 18, color: Color(0xFF198754))),
+                    Chip(
+                        label: Text('C# (Básico)'),
+                        backgroundColor: Color(0xFFE7F1FF),
+                        avatar: Icon(Icons.computer, size: 18, color: Color(0xFF0D6EFD))),
+                    Chip(
+                        label: Text('Ing. de Sistemas'),
+                        backgroundColor: Color(0xFFFEE2E2),
+                        avatar: Icon(Icons.architecture, size: 18, color: Color(0xFFEF4444))),
+                  ],
+                ),
+            ),
+
+            _buildSection(
+              title: '3. Mis Hobbies',
+              content: _hobbiesContent(),
+            ),
+
+            _buildSection(
+              title: '4. Deja un Comentario (Demo)',
+              content: _commentsContent(),
+            ),
+            
+            const SizedBox(height: 30),
+
+            const PortfolioFooter(),
+          ],
+        ),
+      ),
+    );
+  }
+}
